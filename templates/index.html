@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>8-Puzzle — Breadth First Search</title>
+<title>8-Puzzle — Depth First Search</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -531,18 +531,16 @@
 
 <div class="container">
 
-  <!-- ══ HEADER ══ -->
   <header class="header">
     <div class="header-badges">
       <span class="badge blue" id="serverBadge">connecting...</span>
       <span class="badge" id="solvedBadge" style="display:none;"></span>
     </div>
     <h1>8-Puzzle</h1>
-    <h2>Breadth First Search</h2>
-    <p>GuLevel-by-level exploration, ensuring optimal solutions. &nbsp;·&nbsp; Palantig & Macatanong</p>
+    <h2>Depth First Search</h2>
+    <p>Deep exploration of states, prioritizing depth over optimality. &nbsp;·&nbsp; Palantig & Macatanong</p>
   </header>
 
-  <!-- ══ CONTROLS ══ -->
   <div class="controls-row">
     <button class="btn primary" id="btnNew" onclick="newPuzzle()">New Puzzle</button>
     <button class="btn" id="btnSolve" onclick="solvePuzzle()" disabled>Solve ↗</button>
@@ -553,7 +551,6 @@
     </div>
   </div>
 
-  <!-- ══ PUZZLE STATE + GOAL STATE (side by side) ══ -->
   <div class="section">
     <div class="panel">
       <div class="panel-header">
@@ -562,7 +559,6 @@
       </div>
       <div class="panel-body">
         <div class="boards-row">
-          <!-- Current state -->
           <div class="board-wrap">
             <div class="board-label">Puzzle State</div>
             <div class="puzzle-grid" id="boardCurrent"></div>
@@ -572,7 +568,6 @@
               <span class="h-val" id="hVal">—</span>
             </div>
           </div>
-          <!-- Goal state -->
           <div class="board-wrap">
             <div class="board-label">Goal State</div>
             <div class="puzzle-grid" id="boardGoal"></div>
@@ -587,7 +582,6 @@
     </div>
   </div>
 
-  <!-- ══ STATISTICS ══ -->
   <div class="section">
     <div class="panel">
       <div class="panel-header"><span class="panel-title">Statistics</span></div>
@@ -602,7 +596,6 @@
     </div>
   </div>
 
-  <!-- ══ SOLUTION PATH ══ -->
   <div class="section">
     <div class="panel">
       <div class="panel-header">
@@ -625,7 +618,6 @@
     </div>
   </div>
 
-  <!-- ══ VISITED STATES ══ -->
   <div class="section">
     <div class="panel">
       <div class="panel-header">
@@ -639,10 +631,8 @@
     </div>
   </div>
 
-  <!-- ══ LOG ══ -->
   <div class="log" id="log"></div>
 
-</div><!-- /container -->
-<script src="{{ url_for('static', filename='script.js') }}"></script>
+</div><script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

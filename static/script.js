@@ -1,4 +1,4 @@
-const API = '';
+const API = 'http://127.0.0.1:5000';
 let currentState = [], solution = null, pathIdx = 0, playing = false, playTimer = null;
 
 function log(msg, type='info') {
@@ -106,8 +106,8 @@ async function newPuzzle() {
 async function solvePuzzle() {
   stopPlay();
   document.getElementById('btnSolve').disabled = true;
-  showLoading('Running Breadth First Search...');
-  log('Starting Breadth First Search...','info');
+  showLoading('Running Depth First Search...');
+  log('Starting Depth First Search...','info');
   try {
     const r = await fetch(`${API}/api/solve-bfs/${currentState.join(',')}`);
     const data = await r.json();
